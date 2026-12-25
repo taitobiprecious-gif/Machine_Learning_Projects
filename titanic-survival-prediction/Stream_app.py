@@ -36,3 +36,7 @@ if st.button('Predict'):
       'Title':{'Mr':1,'Miss':2,'Mrs':3,'Master':4,'Rare':5}[title]}])
   chance=model.predict_proba(x)[0][1]
   st.write(f"Chance of survival: {chance:.1%}")
+    if chance >= 0.5:                       # the cut-off
+    st.success("Likely survived")          # green box
+  else:
+    st.error("Likely did not survive")     # red box
