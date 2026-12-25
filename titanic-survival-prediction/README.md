@@ -1,6 +1,6 @@
 # Titanic Survival Prediction
 
-**Live app:** [Try it here]([https://machinelearningprojects-cnp4ckd59dcw6uxxhpvhwy.streamlit.app/])
+**Live app:** [Try it here](https://machinelearningprojects-cnp4ckd59dcw6uxxhpvhwy.streamlit.app/)
 
 ## What it does
 Predicts the chance that a Titanic passenger would have survived,
