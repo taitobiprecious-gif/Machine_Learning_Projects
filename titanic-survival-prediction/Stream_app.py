@@ -2,10 +2,12 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-@st.cache_resource              # remember the result between reruns
-def load_model():
-    return joblib.load("titanic_model.joblib")
+from pathlib import Path
 
+@st.cache_resource
+def load_model():
+    folder = Path(__file__).parent        # the folder holding this script
+    return joblib.load(folder / "titanic_model.joblib")
 model = load_model()
 
 st.title("Titanic Survival Prediction")
@@ -36,7 +38,7 @@ if st.button('Predict'):
       'Title':{'Mr':1,'Miss':2,'Mrs':3,'Master':4,'Rare':5}[title]}])
   chance=model.predict_proba(x)[0][1]
   st.write(f"Chance of survival: {chance:.1%}")
-    if chance >= 0.5:                       # the cut-off
-    st.success("Likely survived")          # green box
+  if chance >= 0.5:                       # the cut-off
+    st.success("Likely survived")         # green box
   else:
-    st.error("Likely did not survive")     # red box
+    st.error("Likely did not survive")    # red box
